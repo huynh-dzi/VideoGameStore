@@ -17,8 +17,11 @@ namespace VideoGameStore.Controllers
         // // Displays all games
         public IActionResult Index()
         {
-            var games = context?.Games.Include(m => m.Title)
-               .OrderBy(m => m.Title).ToList();
+            var games = context?.Games
+                .Include(game => game.Platform)
+                .OrderBy(game => game.YearReleased)
+                .ToList();
+
             return View(games);
         }
 
