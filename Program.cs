@@ -1,4 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using VideoGameStore.Data;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddDbContext<GameContext>(
+    options => options.UseSqlServer(builder.Configuration.GetConnectionString("GameContext")));
+
+builder.Services.AddControllersWithViews();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
