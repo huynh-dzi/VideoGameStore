@@ -1,14 +1,25 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using VideoGameStore.Data;
 
 namespace VideoGameStore.Controllers
 {
     public class GamesController : Controller
     {
+        private GameContext? context { get; set; }
+
+        public GamesController(GameContext ctx)
+        {
+            context = ctx;
+        }
+
         // // Displays all games
         public IActionResult Index()
         {
-            return View();
+            var games = context?.Games.Include(m => m.Title)
+               .OrderBy(m => m.Title).ToList();
+            return View(games);
         }
 
         // Displays PlayStation games
