@@ -41,7 +41,13 @@ namespace VideoGameStore.Controllers
         //Displays Nintendo games
         public IActionResult Nintendo()
         {
-            return View();
+            var games = context?.Games
+                .Include(game => game.Platform)
+                .Where(game => game.Platform != null && game.Platform.Name == "Nintendo Switch")
+                .OrderBy(game => game.YearReleased)
+                .ToList() ?? new List<Game>();
+
+            return View(games);
         }
 
     }
