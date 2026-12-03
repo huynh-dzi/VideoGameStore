@@ -34,7 +34,13 @@ namespace VideoGameStore.Controllers
         //Display Xbox games
         public IActionResult Xbox()
         {
-            return View();
+            var games = context?.Games
+                .Include(game => game.Platform)
+                .Where(game => game.Platform != null && game.Platform.Name == "Xbox")
+                .OrderBy(game => game.YearReleased)
+                .ToList() ?? new List<Game>();
+
+            return View(games);
         }
 
 
@@ -43,7 +49,7 @@ namespace VideoGameStore.Controllers
         {
             var games = context?.Games
                 .Include(game => game.Platform)
-                .Where(game => game.Platform != null && game.Platform.Name == "Nintendo Switch")
+                .Where(game => game.Platform != null && game.Platform.Name == "Nintendo")
                 .OrderBy(game => game.YearReleased)
                 .ToList() ?? new List<Game>();
 

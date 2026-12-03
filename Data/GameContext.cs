@@ -17,7 +17,7 @@ namespace VideoGameStore.Data
             modelBuilder.Entity<Platform>().HasData(
                 new Platform { PlatformId = 1, Name = "PlayStation" },
                 new Platform { PlatformId = 2, Name = "Xbox" },
-                new Platform { PlatformId = 3, Name = "Nintendo Switch" }
+                new Platform { PlatformId = 3, Name = "Nintendo" }
             );
 
             modelBuilder.Entity<Game>().HasData(
