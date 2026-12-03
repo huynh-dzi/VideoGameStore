@@ -1,0 +1,364 @@
+﻿
+@{
+    ViewData["Title"] = "PlayStation Games";
+
+    var games = new[]
+    {
+        new {
+            Name = "God of War Ragnarök",
+            Genre = "Action",
+            Platform = "PS5",
+            Rating = "9.5",
+            Price = "$69.99",
+            Image = "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",
+            Description = "Experience an epic Norse adventure."
+        },
+        new {
+            Name = "Spider-Man 2",
+            Genre = "Adventure",
+            Platform = "PS5",
+            Rating = "9.4",
+            Price = "$69.99",
+            Image = "https://images.unsplash.com/photo-1608889825103-eb5ed706fc64?w=600",
+            Description = "Swing through New York City."
+        },
+        new {
+            Name = "EA Sports FC 26",
+            Genre = "Sports",
+            Platform = "PS5",
+            Rating = "8.8",
+            Price = "$69.99",
+            Image = "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600",
+            Description = "Experience the excitement of football."
+        },
+        new {
+            Name = "Gran Turismo 7",
+            Genre = "Racing",
+            Platform = "PS5",
+            Rating = "9.0",
+            Price = "$59.99",
+            Image = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600",
+            Description = "Race legendary cars on iconic tracks."
+        },
+        new {
+            Name = "Final Fantasy XVI",
+            Genre = "RPG",
+            Platform = "PS5",
+            Rating = "9.1",
+            Price = "$49.99",
+            Image = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600",
+            Description = "Explore a fantasy world filled with magic."
+        },
+        new {
+            Name = "Mortal Kombat 1",
+            Genre = "Fighting",
+            Platform = "PS5",
+            Rating = "8.7",
+            Price = "$49.99",
+            Image = "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600",
+            Description = "Battle opponents in intense combat."
+        },
+        new {
+            Name = "Resident Evil 4",
+            Genre = "Horror",
+            Platform = "PS5",
+            Rating = "9.3",
+            Price = "$39.99",
+            Image = "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=600",
+            Description = "Survive a terrifying horror adventure."
+        },
+        new {
+            Name = "Horizon Forbidden West",
+            Genre = "Adventure",
+            Platform = "PS5",
+            Rating = "9.2",
+            Price = "$49.99",
+            Image = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600",
+            Description = "Explore a beautiful post-apocalyptic world."
+        }
+    };
+}
+
+<style>
+    body {
+        background: #0b0d17;
+        color: white;
+    }
+
+    .playstation-container {
+        padding: 35px 5%;
+        min-height: 100vh;
+    }
+
+    .ps-header {
+        text-align: center;
+        padding: 55px 20px;
+        background: linear-gradient(120deg, #071b52, #1645a0, #090d20);
+        border-radius: 18px;
+        margin-bottom: 35px;
+    }
+
+    .ps-header h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .ps-header p {
+        color: #d0d9f5;
+        font-size: 1.1rem;
+    }
+
+    .filter-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 25px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .genre-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .genre-btn {
+        border: 1px solid #344b83;
+        color: white;
+        background: #151c31;
+        padding: 9px 16px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .genre-btn:hover,
+    .genre-btn.active {
+        background: #1769ed;
+        border-color: #1769ed;
+    }
+
+    .game-search {
+        padding: 11px 16px;
+        border-radius: 25px;
+        border: 1px solid #344b83;
+        background: #151c31;
+        color: white;
+        outline: none;
+        min-width: 220px;
+    }
+
+    .game-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 24px;
+    }
+
+    .game-card {
+        background: #151b2b;
+        border: 1px solid #252f48;
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform .3s, box-shadow .3s;
+    }
+
+    .game-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 10px 30px rgba(22, 105, 237, .25);
+    }
+
+    .game-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+    }
+
+    .game-info {
+        padding: 17px;
+    }
+
+    .game-info h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .game-description {
+        color: #aab4ca;
+        font-size: .9rem;
+        min-height: 42px;
+    }
+
+    .game-meta {
+        display: flex;
+        justify-content: space-between;
+        margin: 12px 0;
+        font-size: .85rem;
+    }
+
+    .genre-tag {
+        background: #203b70;
+        color: #8bb9ff;
+        padding: 5px 10px;
+        border-radius: 15px;
+    }
+
+    .rating {
+        color: #ffc857;
+    }
+
+    .game-price {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #55a5ff;
+    }
+
+    .buy-btn {
+        width: 100%;
+        border: none;
+        padding: 11px;
+        border-radius: 8px;
+        background: #1769ed;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .buy-btn:hover {
+        background: #3585ff;
+    }
+
+    .no-results {
+        display: none;
+        text-align: center;
+        color: #aab4ca;
+        padding: 40px;
+    }
+
+    @@media (max-width: 600px) {
+        .ps-header h1 {
+            font-size: 2rem;
+        }
+
+        .filter-section {
+            align-items: stretch;
+        }
+
+        .game-search {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="playstation-container">
+
+    <section class="ps-header">
+        <h1>🎮 PLAYSTATION STORE</h1>
+        <p>Discover your next gaming adventure.</p>
+        <p>Explore games across different genres and platforms.</p>
+    </section>
+
+    <div class="game-grid" id="gameGrid">
+
+        @foreach (var game in games)
+        {
+            <article class="game-card"
+                     data-genre="@game.Genre"
+                     data-name="@game.Name.ToLowerInvariant()">
+
+                <img src="@game.Image"
+                     alt="@game.Name"
+                     loading="lazy" />
+
+                <div class="game-info">
+
+                    <h3>@game.Name</h3>
+
+                    <p class="game-description">
+                        @game.Description
+                    </p>
+
+                    <div class="game-meta">
+                        <span class="genre-tag">@game.Genre</span>
+                        <span class="rating">⭐ @game.Rating / 10</span>
+                    </div>
+
+                    <div class="game-meta">
+                        <span>@game.Platform</span>
+                        <span class="game-price">@game.Price</span>
+                    </div>
+
+                    <button class="buy-btn"
+                            onclick="showGame('@game.Name')">
+                        View Game
+                    </button>
+
+                </div>
+            </article>
+        }
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <h3>No games found!</h3>
+        <p>Try another search or genre.</p>
+    </div>
+
+</div>
+
+<script>
+    const genreButtons = document.querySelectorAll(".genre-btn");
+    const searchInput = document.getElementById("gameSearch");
+    const gameCards = document.querySelectorAll(".game-card");
+    const noResults = document.getElementById("noResults");
+
+    let selectedGenre = "All";
+
+    function filterGames() {
+        const searchText = searchInput.value.toLowerCase();
+        let visibleCount = 0;
+
+        gameCards.forEach(card => {
+            const genre = card.dataset.genre;
+            const name = card.dataset.name;
+
+            const matchesGenre =
+                selectedGenre === "All" ||
+                genre === selectedGenre;
+
+            const matchesSearch = name.includes(searchText);
+
+            if (matchesGenre && matchesSearch) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    genreButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            genreButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+            selectedGenre = button.dataset.genre;
+
+            filterGames();
+        });
+    });
+
+    searchInput.addEventListener("input", filterGames);
+
+    function showGame(gameName) {
+        alert("You selected: " + gameName);
+    }
+</script>
