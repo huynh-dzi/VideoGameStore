@@ -47,7 +47,61 @@ namespace VideoGameStore.Data
                     YearReleased = 2026,
                     Price = 69.99m,
                     PlatformId = 3
-                }   
+                },
+                new Game
+                {
+                    Id = 4,
+                    Title = "Mario Kart World",
+                    Description = "A chaotic kart racer game with expanded tracks and vehicles",
+                    YearReleased = 2025,
+                    Price = 79.99m,
+                    PlatformId = 3
+                },
+                new Game
+                {
+                    Id = 5,
+                    Title = "Donkey Kong Bananza",
+                    Description = "A platformer game about Donkey Kong recovering stolen bananas",
+                    YearReleased = 2021,
+                    Price = 69.99m,
+                    PlatformId = 3
+                },
+                new Game
+                {
+                    Id = 6,
+                    Title = "Grand Theft Auto VI",
+                    Description = "An open-world game about crime set in the state of Leonida of Vice City",
+                    YearReleased = 2026,
+                    Price = 99.99m,
+                    PlatformId = 1
+                },
+                new Game
+                {
+                    Id = 7,
+                    Title = "Red Dead Redemption 2",
+                    Description = "A western-themed action-adventure game",
+                    YearReleased = 2018,
+                    Price = 59.99m,
+                    PlatformId = 1
+                },
+                new Game
+                {
+                    Id = 8,
+                    Title = "Call of Duty: Modern Warfare 4",
+                    Description = "A tactical military first-person shooter game",
+                    YearReleased = 2026,
+                    Price = 69.99m,
+                    PlatformId = 2
+                },
+                new Game
+                {
+                    Id = 9,
+                    Title = "Minecraft",
+                    Description = "A sandbox game about building and exploring virtual worlds",
+                    YearReleased = 2011,
+                    Price = 19.99m,
+                    PlatformId = 2
+                }
             );
         }
     }

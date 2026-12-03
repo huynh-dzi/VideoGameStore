@@ -81,6 +81,60 @@ namespace VideoGameStore.Migrations
                             Price = 69.99m,
                             Title = "The Legend of Zelda: Ocarina of Time Remake",
                             YearReleased = 2026
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "A chaotic kart racer game with expanded tracks and vehicles",
+                            PlatformId = 3,
+                            Price = 79.99m,
+                            Title = "Mario Kart World",
+                            YearReleased = 2025
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "A platformer game about Donkey Kong recovering stolen bananas",
+                            PlatformId = 3,
+                            Price = 69.99m,
+                            Title = "Donkey Kong Bananza",
+                            YearReleased = 2021
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "An open-world game about crime set in the state of Leonida of Vice City",
+                            PlatformId = 1,
+                            Price = 99.99m,
+                            Title = "Grand Theft Auto VI",
+                            YearReleased = 2026
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Description = "A western-themed action-adventure game",
+                            PlatformId = 1,
+                            Price = 59.99m,
+                            Title = "Red Dead Redemption 2",
+                            YearReleased = 2018
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Description = "A tactical military first-person shooter game",
+                            PlatformId = 2,
+                            Price = 69.99m,
+                            Title = "Call of Duty: Modern Warfare 4",
+                            YearReleased = 2026
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Description = "A sandbox game about building and exploring virtual worlds",
+                            PlatformId = 2,
+                            Price = 19.99m,
+                            Title = "Minecraft",
+                            YearReleased = 2011
                         });
                 });
 
