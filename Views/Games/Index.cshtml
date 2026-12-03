@@ -5,9 +5,11 @@
 }
 
 <section>
+    <div class="game-header background"></div>
     <div class="text-center">
         <h1>Browse Games</h1>
         <p class="games-subtitle">Find your next favorite game.</p>
+        <p><i>Click on the "Platform" buttons to view specific games.</i></p>
     </div>
     <div class="table-responsive shadow rounded">
         <table class="table table-bordered border-dark table-hover align-middle mb-0">
@@ -29,9 +31,11 @@
                         <td>@game.Description</td>
                         <td class="fw-bold text-success">@game.Price.ToString("C")</td>
                         <td>
-                            <span class="badge bg-primary">
-                                @(game.Platform?.Name ?? "Unknown")
-                            </span>
+                            <a class="btn btn-outline-primary mt-auto"
+                               asp-controller="Games"
+                               asp-action=@(game.Platform?.Name)>
+                                @(game.Platform?.Name)
+                            </a>
                         </td>
                     </tr>
                 }

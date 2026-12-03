@@ -113,7 +113,7 @@ namespace VideoGameStore.Migrations
                         new
                         {
                             PlatformId = 3,
-                            Name = "Nintendo Switch"
+                            Name = "Nintendo"
                         });
                 });
 

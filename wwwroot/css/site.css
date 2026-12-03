@@ -20,3 +20,31 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.game-header {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    background-image: var(--header-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient( to bottom, black 65%, transparent 100% );
+    mask-image: linear-gradient( to bottom, black 65%, transparent 100% );
+}
+
+.nintendo {
+    background-image: url('/images/nintendo.png');
+}
+
+.xbox {
+    background-image: url('/images/xbox.png');
+}
+
+.playstation {
+    background-image: url('/images/playstation.jpg');
+}
+
+.background {
+    background-image: url('/images/bg.jpg');
+}
