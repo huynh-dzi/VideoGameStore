@@ -18,11 +18,6 @@ namespace VideoGameStore.Controllers
             return View();
         }
 
-        public IActionResult AboutUs()
-        {
-            return View();
-        }
-
         public IActionResult About()
         {
             return View();
