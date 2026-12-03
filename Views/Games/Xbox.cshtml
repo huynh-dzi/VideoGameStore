@@ -1,0 +1,46 @@
+﻿@model List<VideoGameStore.Data.Game>
+
+@{
+    ViewData["Title"] = "XBOX Games";
+}
+
+<section>
+    <div class="game-header xbox"></div>
+    <div class="text-center">
+        <h1>XBOX Games</h1>
+        <p class="games-subtitle">
+            <a asp-action="Index">&larr; Back to all games</a>
+        </p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="text-center text-muted">No XBOX games available yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive shadow rounded">
+            <table class="table table-bordered border-dark table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var game in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">@game.Title</td>
+                            <td>@game.YearReleased</td>
+                            <td>@game.Description</td>
+                            <td class="fw-bold text-success">@game.Price.ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
